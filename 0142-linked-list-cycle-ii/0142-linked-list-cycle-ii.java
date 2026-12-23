@@ -12,13 +12,13 @@
 public class Solution {
     public ListNode detectCycle(ListNode head) {
         if(head==null ||head.next==null) return null;
-        Map<ListNode,Integer> map=new HashMap<>();
+        Set<ListNode> set=new HashSet<>();
         ListNode curr=head;
-        int i=0;
+        
         while(curr.next!=null){
-            if(map.containsKey(curr))
+            if(set.contains(curr))
                 return curr;  //returns value which is the pos
-            map.put(curr,i++);
+            set.add(curr);
             curr=curr.next;
         }
         return null;
