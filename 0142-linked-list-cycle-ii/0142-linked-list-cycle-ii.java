@@ -11,16 +11,22 @@
  */
 public class Solution {
     public ListNode detectCycle(ListNode head) {
-        if(head==null ||head.next==null) return null;
-        Set<ListNode> set=new HashSet<>();
-        ListNode curr=head;
-        
-        while(curr.next!=null){
-            if(set.contains(curr))
-                return curr;  //returns value which is the pos
-            set.add(curr);
-            curr=curr.next;
+        if(head==null || head.next==null) return null;
+        ListNode slow=head;
+        ListNode fast=head;  
+        while(fast!=null && fast.next!=null){
+            slow=slow.next;
+            fast=fast.next.next;
+            if(slow==fast)   //check first then update
+                break;
+        } // here we have slow and fast at same place
+        //or while cond is false-which means no loop
+        if(fast==null || fast.next==null) return null;
+        slow=head;
+        while(slow!=fast){
+            slow=slow.next;
+            fast=fast.next;
         }
-        return null;
+        return slow;
     }
 }
